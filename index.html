@@ -1,22 +1,488 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Interactive Quiz</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <title>British English Idioms – Intermediate Practice</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      background: #f5f5f5;
+      color: #222;
+    }
+    header, main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      background: #fff;
+    }
+    header {
+      margin-top: 1rem;
+      border-radius: 8px 8px 0 0;
+      border: 1px solid #ddd;
+      border-bottom: none;
+    }
+    main {
+      border: 1px solid #ddd;
+      border-radius: 0 0 8px 8px;
+      margin-bottom: 2rem;
+    }
+    h1, h2, h3 {
+      font-weight: 600;
+      margin-top: 0;
+    }
+    ol, ul {
+      padding-left: 1.5rem;
+    }
+    .idiom-list {
+      margin-bottom: 2rem;
+    }
+    .idiom-item {
+      margin-bottom: 0.75rem;
+    }
+    .quiz-section {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid #ddd;
+    }
+    .question {
+      margin-bottom: 1.5rem;
+      padding: 1rem;
+      border-radius: 6px;
+      background: #fafafa;
+      border: 1px solid #eee;
+    }
+    .question h4 {
+      margin: 0 0 0.5rem 0;
+    }
+    .options {
+      list-style: none;
+      padding-left: 0;
+      margin: 0.25rem 0 0 0;
+    }
+    .options li {
+      margin-bottom: 0.25rem;
+    }
+    .feedback {
+      margin-top: 0.5rem;
+      font-weight: 500;
+    }
+    .correct {
+      color: #1b7f2c;
+    }
+    .incorrect {
+      color: #b00020;
+    }
+    .controls {
+      margin-top: 1rem;
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    button {
+      cursor: pointer;
+      border-radius: 4px;
+      border: 1px solid #444;
+      padding: 0.5rem 1rem;
+      background: #222;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+    button.secondary {
+      background: #fff;
+      color: #222;
+    }
+    .score {
+      margin-top: 1rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+    @media (max-width: 600px) {
+      body {
+        background: #fff;
+      }
+      header, main {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+      }
+    }
+  </style>
 </head>
 <body>
-  <h1>HTML Basics Quiz</h1>
-  <form id="quiz-form">
-    <div>
-      <p>1. What does HTML stand for?</p>
-      <input type="radio" name="q1" value="a"> Home Tool Markup Language<br>
-      <input type="radio" name="q1" value="b"> HyperText Markup Language<br>
-      <input type="radio" name="q1" value="c"> Hyperlink Text Management Language<br>
-    </div>
-    <button type="button" onclick="submitQuiz()">Submit</button>
-  </form>
-  <div id="result"></div>
+<header>
+  <h1>British English Idioms – Intermediate Practice</h1>
+  <p>
+    This page gives you a list of 20 common British English idioms, clear explanations with examples,
+    and a 20‑question cloze (gap‑fill) quiz using the same idioms.
+  </p>
+</header>
 
-  <script src="script.js"></script>
+<main>
+  <section aria-labelledby="list-basic">
+    <h2 id="list-basic">1. Idiom list (no explanations)</h2>
+    <ol class="idiom-list">
+      <li>Break the ice</li>
+      <li>Hit the nail on the head</li>
+      <li>Under the weather</li>
+      <li>Once in a blue moon</li>
+      <li>Piece of cake</li>
+      <li>Cost an arm and a leg</li>
+      <li>In hot water</li>
+      <li>On the fence</li>
+      <li>Keep an eye on</li>
+      <li>In the same boat</li>
+      <li>Spill the beans</li>
+      <li>Pull someone’s leg</li>
+      <li>On the tip of my tongue</li>
+      <li>Get cold feet</li>
+      <li>Face the music</li>
+      <li>In black and white</li>
+      <li>Out of the blue</li>
+      <li>The ball is in your court</li>
+      <li>By the skin of your teeth</li>
+      <li>Beat around the bush</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="list-explained">
+    <h2 id="list-explained">2. Idiom list with explanations and examples</h2>
+    <ol class="idiom-list">
+      <li class="idiom-item">
+        <strong>Break the ice</strong> – to do or say something to make people feel more relaxed in a new or awkward situation.<br />
+        <em>Example:</em> The teacher told a funny story to break the ice on the first day of class.
+      </li>
+      <li class="idiom-item">
+        <strong>Hit the nail on the head</strong> – to describe exactly what is causing a situation or problem.<br />
+        <em>Example:</em> You hit the nail on the head when you said we need clearer instructions.
+      </li>
+      <li class="idiom-item">
+        <strong>Under the weather</strong> – feeling slightly ill or not very well.<br />
+        <em>Example:</em> I’m a bit under the weather today, so I’ll stay at home.
+      </li>
+      <li class="idiom-item">
+        <strong>Once in a blue moon</strong> – very rarely; not very often at all.<br />
+        <em>Example:</em> We only go to that expensive restaurant once in a blue moon.
+      </li>
+      <li class="idiom-item">
+        <strong>Piece of cake</strong> – very easy to do.<br />
+        <em>Example:</em> The exam was a piece of cake after all that revision.
+      </li>
+      <li class="idiom-item">
+        <strong>Cost an arm and a leg</strong> – to be very expensive.<br />
+        <em>Example:</em> Their new car must have cost an arm and a leg.
+      </li>
+      <li class="idiom-item">
+        <strong>In hot water</strong> – in trouble, especially with someone in authority.<br />
+        <em>Example:</em> He was in hot water with his boss for missing the deadline.
+      </li>
+      <li class="idiom-item">
+        <strong>On the fence</strong> – unable or unwilling to make a decision between two choices.<br />
+        <em>Example:</em> I’m still on the fence about moving to another city.
+      </li>
+      <li class="idiom-item">
+        <strong>Keep an eye on</strong> – to watch something or someone carefully.<br />
+        <em>Example:</em> Could you keep an eye on my bag while I go to the loo?
+      </li>
+      <li class="idiom-item">
+        <strong>In the same boat</strong> – in the same difficult situation as someone else.<br />
+        <em>Example:</em> We’re all in the same boat, trying to finish this project on time.
+      </li>
+      <li class="idiom-item">
+        <strong>Spill the beans</strong> – to tell a secret or reveal information that was meant to be kept quiet.<br />
+        <em>Example:</em> Don’t spill the beans about the surprise party.
+      </li>
+      <li class="idiom-item">
+        <strong>Pull someone’s leg</strong> – to joke with someone by telling them something that is not true.<br />
+        <em>Example:</em> Relax, I’m just pulling your leg – of course you didn’t fail.
+      </li>
+      <li class="idiom-item">
+        <strong>On the tip of my tongue</strong> – when you are sure you know something but cannot remember it at that moment.<br />
+        <em>Example:</em> Her name is on the tip of my tongue, but I just can’t think of it.
+      </li>
+      <li class="idiom-item">
+        <strong>Get cold feet</strong> – to suddenly feel too nervous to do something you had planned to do.<br />
+        <em>Example:</em> He got cold feet and cancelled the presentation at the last minute.
+      </li>
+      <li class="idiom-item">
+        <strong>Face the music</strong> – to accept the unpleasant results of your actions.<br />
+        <em>Example:</em> She knew she had to face the music and admit her mistake.
+      </li>
+      <li class="idiom-item">
+        <strong>In black and white</strong> – written down clearly, especially in a document or contract.<br />
+        <em>Example:</em> I want the agreement in black and white before I sign anything.
+      </li>
+      <li class="idiom-item">
+        <strong>Out of the blue</strong> – suddenly and unexpectedly.<br />
+        <em>Example:</em> Out of the blue, he called me after ten years of silence.
+      </li>
+      <li class="idiom-item">
+        <strong>The ball is in your court</strong> – it is your turn to take action or make a decision.<br />
+        <em>Example:</em> I’ve done all I can; now the ball is in your court.
+      </li>
+      <li class="idiom-item">
+        <strong>By the skin of your teeth</strong> – only just; with very little margin for success.<br />
+        <em>Example:</em> She caught the train by the skin of her teeth.
+      </li>
+      <li class="idiom-item">
+        <strong>Beat around the bush</strong> – to avoid talking directly about something important or unpleasant.<br />
+        <em>Example:</em> Stop beating around the bush and tell me what really happened.
+      </li>
+    </ol>
+  </section>
+
+  <section class="quiz-section" aria-labelledby="quiz-title">
+    <h2 id="quiz-title">3. Cloze test – choose the correct idiom</h2>
+    <p>
+      Complete each sentence by choosing the most suitable idiom. Each idiom is used once.
+      The questions and options are randomised. When you click <strong>Submit answers</strong>,
+      you will see which answers are correct and your total score.
+    </p>
+
+    <div id="quiz-container"></div>
+
+    <div class="controls">
+      <button id="submit-btn">Submit answers</button>
+      <button id="reset-btn" class="secondary">Reset quiz</button>
+    </div>
+    <div id="score" class="score" aria-live="polite"></div>
+  </section>
+</main>
+
+<script>
+  // Idioms (for reference and to ensure consistency)
+  const idioms = [
+    "Break the ice",
+    "Hit the nail on the head",
+    "Under the weather",
+    "Once in a blue moon",
+    "Piece of cake",
+    "Cost an arm and a leg",
+    "In hot water",
+    "On the fence",
+    "Keep an eye on",
+    "In the same boat",
+    "Spill the beans",
+    "Pull someone’s leg",
+    "On the tip of my tongue",
+    "Get cold feet",
+    "Face the music",
+    "In black and white",
+    "Out of the blue",
+    "The ball is in your court",
+    "By the skin of your teeth",
+    "Beat around the bush"
+  ];
+
+  // 20 cloze questions using the same idioms (different from examples above)
+  const baseQuestions = [
+    {
+      text: "The manager told a light-hearted joke at the start of the meeting to ______ and make everyone relax.",
+      answer: "Break the ice"
+    },
+    {
+      text: "When you said the real problem was poor communication, you really ______.",
+      answer: "Hit the nail on the head"
+    },
+    {
+      text: "I think I’ll skip football tonight; I’m feeling a bit ______.",
+      answer: "Under the weather"
+    },
+    {
+      text: "We only see each other ______, usually at big family events.",
+      answer: "Once in a blue moon"
+    },
+    {
+      text: "Don’t worry about the listening test; it’ll be a ______ for you.",
+      answer: "Piece of cake"
+    },
+    {
+      text: "That designer coat must have ______; it’s from a very exclusive shop.",
+      answer: "Cost an arm and a leg"
+    },
+    {
+      text: "He’s ______ with the headteacher after arriving late three days in a row.",
+      answer: "In hot water"
+    },
+    {
+      text: "I’m still ______ about which university to choose; they both have good programmes.",
+      answer: "On the fence"
+    },
+    {
+      text: "Could you ______ the children while I pop into the shop?",
+      answer: "Keep an eye on"
+    },
+    {
+      text: "Don’t worry, we’re all ______; none of us has finished the report yet.",
+      answer: "In the same boat"
+    },
+    {
+      text: "Whatever you do, don’t ______ about the promotion before it’s official.",
+      answer: "Spill the beans"
+    },
+    {
+      text: "I was only ______ when I said you’d have to work this weekend.",
+      answer: "Pull someone’s leg"
+    },
+    {
+      text: "Her phone number is ______; I know it, but I just can’t remember it right now.",
+      answer: "On the tip of my tongue"
+    },
+    {
+      text: "He was ready to sign the contract, but he ______ at the last moment and walked away.",
+      answer: "Get cold feet"
+    },
+    {
+      text: "You’ll have to ______ sooner or later and admit that you were wrong.",
+      answer: "Face the music"
+    },
+    {
+      text: "I want the terms of the agreement ______ so there’s no confusion later.",
+      answer: "In black and white"
+    },
+    {
+      text: "She turned up ______ and invited us all out for dinner.",
+      answer: "Out of the blue"
+    },
+    {
+      text: "I’ve given you all the information you need, so now ______.",
+      answer: "The ball is in your court"
+    },
+    {
+      text: "He passed the driving test ______; one more mistake and he would have failed.",
+      answer: "By the skin of your teeth"
+    },
+    {
+      text: "Stop ______ and tell me directly whether you’re staying or leaving.",
+      answer: "Beat around the bush"
+    }
+  ];
+
+  // Utility: shallow copy and Fisher–Yates shuffle
+  function shuffleArray(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  // Build quiz questions with random order and jumbled options
+  function buildQuiz() {
+    const quizContainer = document.getElementById("quiz-container");
+    quizContainer.innerHTML = "";
+    document.getElementById("score").textContent = "";
+
+    // Randomise question order
+    const questions = shuffleArray(baseQuestions).map((q, index) => {
+      // Create options: correct answer + 3 random distractors
+      const distractors = shuffleArray(
+        idioms.filter(idiom => idiom !== q.answer)
+      ).slice(0, 3);
+
+      let options = [q.answer, ...distractors];
+      options = shuffleArray(options); // jumble options
+
+      return {
+        id: index,
+        text: q.text,
+        answer: q.answer,
+        options
+      };
+    });
+
+    // Render questions
+    questions.forEach((q, idx) => {
+      const qDiv = document.createElement("div");
+      qDiv.className = "question";
+      qDiv.dataset.questionId = q.id;
+
+      const qTitle = document.createElement("h4");
+      qTitle.textContent = `Question ${idx + 1}`;
+      qDiv.appendChild(qTitle);
+
+      const qText = document.createElement("p");
+      qText.textContent = q.text.replace("______", "_____");
+      qDiv.appendChild(qText);
+
+      const ul = document.createElement("ul");
+      ul.className = "options";
+
+      q.options.forEach((opt, optIndex) => {
+        const li = document.createElement("li");
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = "question-" + q.id;
+        input.value = opt;
+        input.id = `q${q.id}-opt${optIndex}`;
+
+        label.setAttribute("for", input.id);
+        label.textContent = opt;
+
+        li.appendChild(input);
+        li.appendChild(label);
+        ul.appendChild(li);
+      });
+
+      qDiv.appendChild(ul);
+
+      const feedback = document.createElement("div");
+      feedback.className = "feedback";
+      feedback.id = "feedback-" + q.id;
+      qDiv.appendChild(feedback);
+
+      quizContainer.appendChild(qDiv);
+    });
+
+    // Store questions on the container for later checking
+    quizContainer.dataset.questions = JSON.stringify(questions);
+  }
+
+  function submitQuiz() {
+    const quizContainer = document.getElementById("quiz-container");
+    const questions = JSON.parse(quizContainer.dataset.questions || "[]");
+    let score = 0;
+
+    questions.forEach(q => {
+      const selected = document.querySelector(
+        `input[name="question-${q.id}"]:checked`
+      );
+      const feedbackEl = document.getElementById("feedback-" + q.id);
+
+      if (!selected) {
+        feedbackEl.textContent = "No answer selected.";
+        feedbackEl.className = "feedback incorrect";
+        return;
+      }
+
+      if (selected.value === q.answer) {
+        score++;
+        feedbackEl.textContent = "Correct.";
+        feedbackEl.className = "feedback correct";
+      } else {
+        feedbackEl.textContent = `Incorrect. Correct answer: "${q.answer}".`;
+        feedbackEl.className = "feedback incorrect";
+      }
+    });
+
+    const scoreEl = document.getElementById("score");
+    scoreEl.textContent = `Your score: ${score} / ${questions.length}`;
+  }
+
+  function resetQuiz() {
+    buildQuiz();
+  }
+
+  document.getElementById("submit-btn").addEventListener("click", submitQuiz);
+  document.getElementById("reset-btn").addEventListener("click", resetQuiz);
+
+  // Initialise on load
+  buildQuiz();
+</script>
 </body>
 </html>
